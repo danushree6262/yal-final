@@ -1,0 +1,389 @@
+/* ============================================
+   YAZHINI GROUP — RESPONSIVE STYLES
+   css/responsive.css
+   ============================================ */
+
+/* ===== TABLET (1024px and below) ===== */
+@media (max-width: 1024px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 120px 24px 60px;
+    gap: 40px;
+  }
+  .hero-sub { max-width: 100%; }
+  .hero-stats { margin: 0 auto 36px; }
+  .hero-actions { justify-content: center; }
+  .hero-pills { justify-content: center; }
+  .hero-visual { display: none; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-gallery { max-width: 560px; margin: 0 auto; }
+  .about-trust-badge { top: -14px; left: -14px; width: 95px; height: 95px; }
+  .about-trust-num { font-size: 30px; }
+  .about-content .section-tag, .about-content .section-title, .about-content .about-lead, .about-content .about-body { text-align: center; }
+  .about-values { align-items: center; }
+  .value-item { max-width: 480px; }
+  .about-content .btn-primary { display: flex; width: fit-content; margin: 0 auto; }
+
+  .facilities-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .branches-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .whyus-grid { grid-template-columns: 1fr; gap: 48px; }
+  .whyus-content .section-tag,
+  .whyus-content .section-title { text-align: center; }
+  .wp-item { justify-content: flex-start; }
+  .whyus-visual { flex-direction: row; align-items: center; }
+  .whyus-big-stat { flex: 1; }
+  .whyus-badges-grid { flex: 1; }
+
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+/* ===== TABLET PORTRAIT (768px) ===== */
+@media (max-width: 768px) {
+  .section { padding: 72px 0; }
+
+  /* Nav */
+  .nav-links {
+    position: fixed;
+    top: 0; right: -100%;
+    width: 80vw; max-width: 320px;
+    height: 100vh;
+    background: #fff;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 80px 32px 32px;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+    transition: right 0.4s cubic-bezier(0.4,0,0.2,1);
+    gap: 4px;
+    z-index: 999;
+  }
+  .nav-links.open { right: 0; }
+  .nav-link { color: var(--text-mid) !important; font-size: 17px; padding: 12px 16px; width: 100%; border-radius: var(--radius-md); }
+  .nav-link::after { display: none; }
+  .nav-cta { margin: 16px 0 0; padding: 12px 24px; font-size: 15px; justify-content: center; }
+  .nav-toggle { display: flex; z-index: 1001; }
+  .nav-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .nav-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 998;
+  }
+  .nav-overlay.show { display: block; }
+
+  /* Hero */
+  .hero-title { font-size: clamp(34px, 8vw, 50px); }
+  .hero-stats {
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    max-width: 280px;
+  }
+  .stat-divider { width: 80px; height: 1px; }
+  .stat { padding: 14px 24px; }
+  .hero-actions { flex-direction: column; align-items: center; width: 100%; }
+  .hero-actions a { width: 100%; justify-content: center; max-width: 320px; }
+
+  /* Trust bar */
+  .trust-bar { overflow: hidden; }
+  .trust-container { width: max-content; }
+
+  .about-photo-main img { height: 220px; }
+  .about-photo-sm img { height: 140px; }
+  .about-trust-badge { width: 82px; height: 82px; top: -10px; left: -10px; border-radius: 14px; }
+  .about-trust-num { font-size: 26px; }
+  .about-trust-label { font-size: 10px; }
+  .facilities-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .facility-card { padding: 20px 16px; }
+  .fc-icon { width: 48px; height: 48px; font-size: 18px; }
+
+  /* Branches */
+  .branches-grid { grid-template-columns: 1fr; }
+  .branch-filter { gap: 8px; }
+  .filter-btn { padding: 8px 18px; font-size: 13px; }
+
+  /* Reviews */
+  .reviews-grid { grid-template-columns: 1fr; }
+
+  /* Why us */
+  .whyus-visual { flex-direction: column; }
+  .whyus-badges-grid { grid-template-columns: repeat(4, 1fr); width: 100%; }
+  .big-num { font-size: 64px; }
+
+  /* Contact */
+  .contact-form { padding: 28px 20px; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-brand { grid-column: auto; }
+  .footer-bottom .container { flex-direction: column; gap: 8px; text-align: center; }
+
+  /* Floating buttons */
+  .float-wa { bottom: 80px; right: 16px; width: 50px; height: 50px; font-size: 22px; }
+  .float-call { bottom: 20px; right: 16px; width: 46px; height: 46px; }
+  .scroll-top { right: 74px; }
+}
+
+/* ===== MOBILE (480px) ===== */
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  .section { padding: 56px 0; }
+
+.hero-badge{
+
+display:inline-flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:8px;
+
+padding:12px 24px;
+
+background:rgba(255,255,255,0.18);
+
+backdrop-filter:blur(12px);
+
+border-radius:999px;
+
+width:auto;
+
+max-width:max-content;
+
+margin-bottom:30px;
+
+color:#2b1b3f;
+
+font-size:18px;
+
+font-weight:500;
+
+white-space:nowrap;
+
+} .hero-sub { font-size: 15px; }
+  .hero-pills { gap: 8px; }
+  .pill { font-size: 12px; padding: 5px 12px; }
+
+  .section-title { font-size: 26px; }
+  .section-desc { font-size: 15px; }
+
+  .facilities-grid { grid-template-columns: 1fr; }
+  .facility-card { padding: 24px 20px; text-align: left; display: flex; align-items: flex-start; gap: 16px; }
+  .fc-icon { flex-shrink: 0; margin: 0; }
+  .facility-card h3 { margin-bottom: 4px; }
+
+  .whyus-badges-grid { grid-template-columns: 1fr 1fr; }
+
+  .branch-actions { flex-direction: column; }
+  .branch-btn { flex: none; }
+
+  .contact-form h3 { font-size: 20px; }
+
+  .trust-item { padding: 14px 20px; font-size: 12px; }
+  .trust-item i { font-size: 14px; }
+}
+
+/* ===== LARGE SCREENS (1400px+) ===== */
+@media (min-width: 1400px) {
+  .container { max-width: 1320px; }
+  .hero-title { font-size: 72px; }
+  .facilities-grid { grid-template-columns: repeat(4, 1fr); }
+  .branches-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ===== PRINT ===== */
+@media print {
+  .navbar, .float-wa, .float-call, .scroll-top, #preloader { display: none !important; }
+  .section { padding: 32px 0; }
+}
+/*=================================
+EXTRA MOBILE FIXES
+==================================*/
+
+@media(max-width:768px){
+
+body{
+
+overflow-x:hidden;
+
+}
+
+.container{
+
+width:100%;
+
+padding:0 18px;
+
+}
+
+.hero-container{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+padding:120px 20px 60px;
+
+}
+
+.hero-content{
+
+width:100%;
+
+max-width:650px;
+
+margin:auto;
+
+}
+
+.hero-badge{
+
+width:100%;
+
+max-width:350px;
+
+margin:auto;
+
+}
+
+.hero-title{
+
+font-size:44px;
+
+line-height:1.1;
+
+}
+
+.hero-sub{
+
+font-size:16px;
+
+max-width:100%;
+
+}
+
+.hero-stats{
+
+justify-content:center;
+
+}
+
+.hero-actions{
+
+justify-content:center;
+
+}
+
+.hero-pills{
+
+justify-content:center;
+
+}
+
+.about-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.about-content{
+
+align-items:center;
+
+text-align:center;
+
+}
+
+.about-gallery{
+
+width:100%;
+
+max-width:550px;
+
+margin:auto;
+
+}
+
+.student-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.student-content{
+
+text-align:center;
+
+align-items:center;
+
+}
+
+.student-cards{
+
+grid-template-columns:1fr;
+
+}
+
+.student-strip{
+
+grid-template-columns:1fr;
+
+}
+
+.facilities-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.branches-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.reviews-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.contact-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.footer-grid{
+
+grid-template-columns:1fr;
+
+}
+
+img{
+
+max-width:100%;
+
+height:auto;
+
+}
+
+}
